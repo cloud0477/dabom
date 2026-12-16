@@ -59,6 +59,7 @@ th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-botto
 th { background: var(--tile); font-weight: 700; }
 
 footer { border-top: 1px solid var(--line); color: var(--ink-2); font-size: 14px; }
+footer .legal { flex-basis: 100%; font-size: 13px; }
 footer .inner { padding-top: 22px; padding-bottom: 34px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
 
 @media (max-width: 520px) {
