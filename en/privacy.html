@@ -22,9 +22,9 @@
 
 <main>
   <h1>Privacy Policy</h1>
-  <p class="meta">App: Dabom: DWG Viewer (launcher name Dabom DWG, package com.cloud0477.dabom)<br>Effective date: December 17, 2026 (previous version: December 16, 2026)</p>
+  <p class="meta">App: Dabom: DWG Viewer (launcher name Dabom DWG, package com.cloud0477.dabom)<br>Effective date: December 17, 2026 (previous version: December 16, 2026)<br>Revised: December 17, 2026 (added the over-the-air update check of app version 0.5.1)</p>
 
-  <p class="note">In short: your drawings never leave your phone, and the developer collects no personal information.<small>The app uses the internet only to check its settings, to check for updates, and to show ads if ads are turned on. The drawing screen is blocked from the internet. Ads are currently not shown.</small></p>
+  <p class="note">In short: your drawings never leave your phone, and the developer collects no personal information.<small>The app uses the internet only to check its settings, to check for updates (through the Play Store and over the air), and to show ads if ads are turned on. The drawing screen is blocked from the internet. Ads are currently not shown.</small></p>
 
   <h2>1. Information the developer collects</h2>
   <p>The developer does not collect personal information such as your name, email address, phone number, location or contacts. There is no sign-up or sign-in, and no usage statistics or crash reports are sent to any server run by the developer.</p>
@@ -45,6 +45,7 @@
     <tr><th>What</th><th>Where to</th><th>What is sent</th></tr>
     <tr><td>App configuration check (for example, whether ads are on)</td><td>The developer's public web page (GitHub Pages, GitHub Inc.)</td><td>One plain request to download a configuration file, with no user information or device identifiers attached. As with opening any web page, your IP address and device/app type may reach GitHub. At most once an hour.</td></tr>
     <tr><td>Update check</td><td>The Google Play Store app on your phone (Google)</td><td>Only if the app was installed from Google Play, it asks the Play Store app whether a new version exists.</td></tr>
+    <tr><td>Over-the-air update check (downloading fixes to the app's screens and features)</td><td>Expo update server (Expo, 650 Industries Inc.)</td><td>When the app starts, it asks whether a new fix is available; if so, it downloads it and applies it the next time the app starts. Only app information such as the app version, platform (Android) and current update number is sent, with no user information attached. As with opening any web page, your IP address and device/app type may reach Expo. What is downloaded is only app code and images made by the developer; drawings are never sent.</td></tr>
     <tr><td>Ads (currently off)</td><td>Google AdMob (Google)</td><td>See section 4 below.</td></tr>
   </table>
   <p>The drawing screen is blocked from the internet, and drawing contents and file names are never sent anywhere.</p>
@@ -64,7 +65,7 @@
   <ul>
     <li><strong>File access</strong>: reads the drawing and font files you pick yourself. On Android 12 and lower, the storage read/write permissions are used for this. Files you do not pick are not read.</li>
     <li><strong>Vibration</strong>: a short buzz confirms actions while measuring or when you long-press to pick something in a drawing.</li>
-    <li><strong>Internet and network state</strong>: used for the configuration check in section 3 and for ads.</li>
+    <li><strong>Internet and network state</strong>: used for the configuration check and the over-the-air update check in section 3, and for ads.</li>
     <li><strong>Advertising ID and ad-related permissions</strong> (AD_ID, ad services permissions, etc.): used by Google's ad component, and not used while ads are off.</li>
   </ul>
   <p>The app does not use the location, camera, microphone or contacts permissions.</p>
