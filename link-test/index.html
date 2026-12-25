@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>링크 시험</title>
+<style>
+body { font-family: sans-serif; margin: 0; padding: 24px 20px 60px; color: #111; background: #fff; line-height: 1.5; }
+h1 { font-size: 26px; margin: 0 0 8px; }
+p { margin: 8px 0; }
+a.b { display: block; margin: 14px 0; padding: 16px; border-radius: 10px; background: #1f5fd6; color: #fff; text-decoration: none; text-align: center; font-size: 18px; font-weight: bold; }
+#says { margin-top: 18px; padding: 14px; border: 2px solid #111; border-radius: 10px; font-size: 18px; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>링크 시험</h1>
+<p>버튼을 하나씩 누르고, 그때마다 나온 화면을 캡처해 주세요. 앱이 열리면 채팅으로 돌아와 다음 버튼을 누르면 됩니다.</p>
+<a class="b" data-n="1">버튼 1</a>
+<a class="b" data-n="2">버튼 2</a>
+<a class="b" data-n="3">버튼 3</a>
+<div id="says">아직 누르지 않았습니다.</div>
+<script>
+// A made-up host (".invalid" exists nowhere), the test app's package, and no password. Button 3 asks for a package that is not on the phone.
+var app = "app.tempshare.linktest.debug", missing = "app.tempshare.linktest.missing";
+var none = location.href.split(/[?#]/)[0] + "?none=";
+function to(n) {
+  var back = ";S.browser_fallback_url=" + encodeURIComponent(none + n) + ";end";
+  if (n === "2") return "intent://open/2#Intent;scheme=tslinktest;package=" + app + back;
+  return "intent://link-test.invalid/open/" + n + "#Intent;scheme=https;package=" + (n === "1" ? app : missing) + back;
+}
+var says = document.getElementById("says"), from = /[?]none=([123])/.exec(location.search);
+if (from) says.textContent = "버튼 " + from[1] + ": 앱이 없을 때의 화면으로 왔습니다.";
+document.querySelectorAll("a.b").forEach(function (a) {
+  var n = a.dataset.n;
+  a.href = to(n);
+  a.addEventListener("click", function () {
+    says.textContent = "버튼 " + n + ": 눌렀습니다.";
+    setTimeout(function () { if (!document.hidden) says.textContent = "버튼 " + n + ": 3초가 지났는데 아무것도 열리지 않았습니다."; }, 3000);
+  });
+});
+</script>
+</body>
+</html>
